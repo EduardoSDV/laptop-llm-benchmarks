@@ -1,0 +1,72 @@
+{
+  "name": "e2-moe-offload-qwen4-35b",
+  "question": "With attention on the GPU and MoE experts in RAM, how fast is the 35B, and how many threads are best?",
+  "model": "qwen4-35b-iq2m:latest",
+  "common": [
+    "-p",
+    "512",
+    "-n",
+    "128",
+    "-r",
+    "3",
+    "-ngl",
+    "99"
+  ],
+  "configs": [
+    {
+      "label": "ncmoe 38, 6 threads",
+      "args": [
+        "--n-cpu-moe",
+        "38",
+        "-t",
+        "6"
+      ]
+    },
+    {
+      "label": "ncmoe 38, 8 threads",
+      "args": [
+        "--n-cpu-moe",
+        "38",
+        "-t",
+        "8"
+      ]
+    },
+    {
+      "label": "ncmoe 38, 12 threads",
+      "args": [
+        "--n-cpu-moe",
+        "38",
+        "-t",
+        "12"
+      ]
+    },
+    {
+      "label": "ncmoe 40, 6 threads",
+      "args": [
+        "--n-cpu-moe",
+        "40",
+        "-t",
+        "6"
+      ]
+    },
+    {
+      "label": "ncmoe 36, 6 threads",
+      "args": [
+        "--n-cpu-moe",
+        "36",
+        "-t",
+        "6"
+      ]
+    },
+    {
+      "label": "ncmoe 34, 6 threads",
+      "args": [
+        "--n-cpu-moe",
+        "34",
+        "-t",
+        "6"
+      ]
+    }
+  ],
+  "notes": "Best on 19 Dec: ncmoe 38, 6 threads (~22 tok/s cool). Start each config cool (ADR 0011): runs longer than ~1 min throttle."
+}

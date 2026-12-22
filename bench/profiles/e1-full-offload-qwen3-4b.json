@@ -1,0 +1,12 @@
+{
+  "name": "e1-full-offload-qwen3-4b",
+  "question": "Does putting every layer on the 4 GB GPU beat Ollama's automatic 66% split?",
+  "model": "qwen3:4b-instruct",
+  "common": ["-p", "512", "-n", "128", "-r", "3"],
+  "configs": [
+    {"label": "cpu only (ngl 0)",      "args": ["-ngl", "0"]},
+    {"label": "half (ngl 18)",         "args": ["-ngl", "18"]},
+    {"label": "all layers (ngl 99)",   "args": ["-ngl", "99"]},
+    {"label": "all layers + flash-attn", "args": ["-ngl", "99", "-fa", "on"]}
+  ]
+}
