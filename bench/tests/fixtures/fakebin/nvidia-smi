@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fake nvidia-smi for provisioning tests: driver 596.52 supporting CUDA 13.2.
+case "$*" in
+  *driver_version*) echo "596.52" ;;
+  *) echo "| NVIDIA-SMI 596.52    Driver Version: 596.52    CUDA Version: 13.2 |" ;;
+esac
